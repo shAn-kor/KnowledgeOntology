@@ -1,0 +1,37 @@
+{
+  "entities": [
+    {"id": "ws-main", "type": "Workspace", "name": "Main Workspace", "fields": {"name": "Main Workspace"}},
+    {"id": "proj-ontology-agent", "type": "Project", "name": "Personal Knowledge Ontology Agent", "fields": {"name": "Personal Knowledge Ontology Agent"}},
+    {"id": "proj-resume-apply", "type": "Project", "name": "Resume Apply", "fields": {"name": "Resume Apply"}},
+    {"id": "study-oauth", "type": "StudyContext", "name": "OAuth Study", "fields": {"name": "OAuth Study"}},
+    {"id": "meet-auth", "type": "Meeting", "name": "Auth Study Meeting", "fields": {"name": "Auth Study Meeting", "date": "2026-05-16"}},
+    {"id": "concept-oauth", "type": "Concept", "name": "OAuth", "fields": {"name": "OAuth"}},
+    {"id": "concept-access-token", "type": "Concept", "name": "Access Token", "fields": {"name": "Access Token"}},
+    {"id": "art-oauth-note", "type": "KnowledgeArtifact", "name": "oauth-note.md", "fields": {"name": "oauth-note.md", "source": "file:///notes/oauth-note.md", "format": "markdown"}},
+    {"id": "art-study-summary", "type": "KnowledgeArtifact", "name": "oauth-study-summary.md", "fields": {"name": "oauth-study-summary.md", "source": "file:///notes/oauth-study-summary.md", "format": "markdown"}},
+    {"id": "dec-oauth-guideline", "type": "Decision", "name": "Use OAuth PKCE", "fields": {"name": "Use OAuth PKCE"}},
+    {"id": "claim-oauth-token", "type": "Claim", "name": "OAuth access token is short-lived", "fields": {"name": "OAuth access token is short-lived"}},
+    {"id": "src-oauth-note", "type": "ArtifactSource", "name": "Local OAuth Note", "fields": {"uri": "file:///notes/oauth-note.md"}},
+    {"id": "fmt-markdown", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}},
+    {"id": "cp-oauth", "type": "ContextPack", "name": "OAuth Context Pack", "fields": {"name": "OAuth Context Pack"}}
+  ],
+  "relations": [
+    {"type": "belongs_to", "source": "proj-ontology-agent", "target": "ws-main"},
+    {"type": "belongs_to", "source": "proj-resume-apply", "target": "ws-main"},
+    {"type": "belongs_to", "source": "study-oauth", "target": "ws-main"},
+    {"type": "belongs_to", "source": "meet-auth", "target": "study-oauth"},
+    {"type": "explains", "source": "art-oauth-note", "target": "concept-oauth"},
+    {"type": "explains", "source": "art-study-summary", "target": "concept-oauth"},
+    {"type": "references", "source": "art-oauth-note", "target": "concept-access-token"},
+    {"type": "discusses", "source": "meet-auth", "target": "concept-oauth"},
+    {"type": "discusses", "source": "meet-auth", "target": "dec-oauth-guideline"},
+    {"type": "depends_on", "source": "proj-ontology-agent", "target": "concept-oauth"},
+    {"type": "depends_on", "source": "proj-resume-apply", "target": "concept-oauth"},
+    {"type": "supports", "source": "art-oauth-note", "target": "dec-oauth-guideline"},
+    {"type": "supports", "source": "meet-auth", "target": "dec-oauth-guideline"},
+    {"type": "references", "source": "claim-oauth-token", "target": "concept-access-token"},
+    {"type": "derived_from", "source": "claim-oauth-token", "target": "art-oauth-note"},
+    {"type": "belongs_to", "source": "art-oauth-note", "target": "study-oauth"},
+    {"type": "belongs_to", "source": "art-study-summary", "target": "study-oauth"}
+  ]
+}

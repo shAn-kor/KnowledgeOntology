@@ -1,0 +1,28 @@
+{
+  "entity_types": {
+    "Workspace": {"required_fields": ["name"]},
+    "Project": {"required_fields": ["name"]},
+    "StudyContext": {"required_fields": ["name"]},
+    "Meeting": {"required_fields": ["name", "date"]},
+    "KnowledgeArtifact": {"required_fields": ["name", "source", "format"]},
+    "Decision": {"required_fields": ["name"]},
+    "Concept": {"required_fields": ["name"]},
+    "Claim": {"required_fields": ["name"]},
+    "Person": {"required_fields": ["name"]},
+    "ArtifactSource": {"required_fields": ["uri"]},
+    "ArtifactFormat": {"required_fields": ["name"]},
+    "ContextPack": {"required_fields": ["name"]}
+  },
+  "relation_types": {
+    "belongs_to": {"domain": ["Project", "StudyContext", "Meeting", "KnowledgeArtifact", "Decision", "Claim", "Concept"], "range": ["Workspace", "Project", "StudyContext"]},
+    "discusses": {"domain": ["Meeting", "KnowledgeArtifact"], "range": ["Project", "Concept", "Decision"]},
+    "explains": {"domain": ["KnowledgeArtifact", "StudyContext"], "range": ["Concept"]},
+    "references": {"domain": ["KnowledgeArtifact", "Claim", "Decision", "Meeting"], "range": ["Concept", "Project", "KnowledgeArtifact"]},
+    "depends_on": {"domain": ["Project", "Decision"], "range": ["Concept", "Project", "KnowledgeArtifact"]},
+    "produced": {"domain": ["Meeting", "Project", "StudyContext"], "range": ["Decision", "KnowledgeArtifact", "Claim"]},
+    "derived_from": {"domain": ["Claim", "Decision"], "range": ["KnowledgeArtifact", "Meeting"]},
+    "supports": {"domain": ["KnowledgeArtifact", "Meeting", "Claim"], "range": ["Decision", "Project", "Concept"]},
+    "contradicts": {"domain": ["KnowledgeArtifact", "Claim", "Decision"], "range": ["Claim", "Decision"]},
+    "is_relevant_to": {"domain": ["KnowledgeArtifact", "Meeting", "Decision", "Claim", "Concept"], "range": ["Project", "StudyContext", "Concept"]}
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "command-center": {
+    "title": "Command Center",
+    "query": "ontology",
+    "sources": [
+      "/Users/anseonghun/Documents/command-center/README.md",
+      "/Users/anseonghun/Documents/command-center/AGENTS.md"
+    ],
+    "entities": [
+      {"id": "ws-cc", "type": "Workspace", "name": "Command Center Workspace", "fields": {"name": "Command Center Workspace"}},
+      {"id": "proj-cc", "type": "Project", "name": "Command Center", "fields": {"name": "Command Center"}},
+      {"id": "study-cc", "type": "StudyContext", "name": "Ontology-First Workflow", "fields": {"name": "Ontology-First Workflow"}},
+      {"id": "meet-cc", "type": "Meeting", "name": "Command Center Review", "fields": {"name": "Command Center Review", "date": "2026-05-16"}},
+      {"id": "concept-ontology", "type": "Concept", "name": "Ontology", "fields": {"name": "Ontology"}},
+      {"id": "concept-tbox", "type": "Concept", "name": "T-Box", "fields": {"name": "T-Box"}},
+      {"id": "concept-abox", "type": "Concept", "name": "A-Box", "fields": {"name": "A-Box"}},
+      {"id": "art-index", "type": "KnowledgeArtifact", "name": "ontology/index.yaml", "fields": {"name": "ontology/index.yaml", "source": "file:///Users/anseonghun/Documents/command-center/ontology/index.yaml", "format": "yaml"}},
+      {"id": "art-rules", "type": "KnowledgeArtifact", "name": "ontology-rules.md", "fields": {"name": "ontology-rules.md", "source": "file:///Users/anseonghun/Documents/command-center/wiki/ontology-design.md", "format": "markdown"}},
+      {"id": "src-index", "type": "ArtifactSource", "name": "Command Center Ontology Index", "fields": {"uri": "file:///Users/anseonghun/Documents/command-center/ontology/index.yaml"}},
+      {"id": "fmt-yaml", "type": "ArtifactFormat", "name": "yaml", "fields": {"name": "yaml"}},
+      {"id": "fmt-md", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}}
+    ],
+    "relations": [
+      {"type": "belongs_to", "source": "proj-cc", "target": "ws-cc"},
+      {"type": "belongs_to", "source": "study-cc", "target": "ws-cc"},
+      {"type": "belongs_to", "source": "meet-cc", "target": "study-cc"},
+      {"type": "depends_on", "source": "proj-cc", "target": "concept-ontology"},
+      {"type": "depends_on", "source": "proj-cc", "target": "concept-tbox"},
+      {"type": "depends_on", "source": "proj-cc", "target": "concept-abox"},
+      {"type": "explains", "source": "art-index", "target": "concept-ontology"},
+      {"type": "explains", "source": "art-rules", "target": "concept-ontology"},
+      {"type": "discusses", "source": "meet-cc", "target": "concept-ontology"},
+      {"type": "discusses", "source": "meet-cc", "target": "concept-tbox"},
+      {"type": "supports", "source": "art-index", "target": "concept-ontology"},
+      {"type": "supports", "source": "art-rules", "target": "concept-ontology"}
+    ]
+  },
+  "project-command-center": {
+    "title": "Project Command Center",
+    "query": "claude",
+    "sources": [
+      "/Users/anseonghun/Documents/project-command-center/README.md",
+      "/Users/anseonghun/Documents/project-command-center/CLAUDE.md"
+    ],
+    "entities": [
+      {"id": "ws-pcc", "type": "Workspace", "name": "Project Command Center Workspace", "fields": {"name": "Project Command Center Workspace"}},
+      {"id": "proj-pcc", "type": "Project", "name": "Project Command Center", "fields": {"name": "Project Command Center"}},
+      {"id": "study-pcc", "type": "StudyContext", "name": "Claude Code Setup", "fields": {"name": "Claude Code Setup"}},
+      {"id": "concept-claude", "type": "Concept", "name": "Claude Code", "fields": {"name": "Claude Code"}},
+      {"id": "concept-workspace", "type": "Concept", "name": "Workspace", "fields": {"name": "Workspace"}},
+      {"id": "concept-policy", "type": "Concept", "name": "Policy", "fields": {"name": "Policy"}},
+      {"id": "art-readme-pcc", "type": "KnowledgeArtifact", "name": "project-command-center/README.md", "fields": {"name": "project-command-center/README.md", "source": "file:///Users/anseonghun/Documents/project-command-center/README.md", "format": "markdown"}},
+      {"id": "art-claude-md", "type": "KnowledgeArtifact", "name": "project-command-center/CLAUDE.md", "fields": {"name": "project-command-center/CLAUDE.md", "source": "file:///Users/anseonghun/Documents/project-command-center/CLAUDE.md", "format": "markdown"}},
+      {"id": "fmt-md", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}},
+      {"id": "src-readme-pcc", "type": "ArtifactSource", "name": "Project Command Center README", "fields": {"uri": "file:///Users/anseonghun/Documents/project-command-center/README.md"}}
+    ],
+    "relations": [
+      {"type": "belongs_to", "source": "proj-pcc", "target": "ws-pcc"},
+      {"type": "belongs_to", "source": "study-pcc", "target": "ws-pcc"},
+      {"type": "depends_on", "source": "proj-pcc", "target": "concept-claude"},
+      {"type": "depends_on", "source": "proj-pcc", "target": "concept-workspace"},
+      {"type": "depends_on", "source": "proj-pcc", "target": "concept-policy"},
+      {"type": "explains", "source": "art-readme-pcc", "target": "concept-workspace"},
+      {"type": "explains", "source": "art-claude-md", "target": "concept-claude"},
+      {"type": "supports", "source": "art-claude-md", "target": "concept-policy"}
+    ]
+  },
+  "java-concurrency": {
+    "title": "Java Concurrency Study",
+    "query": "concurrency",
+    "sources": [
+      "/Users/anseonghun/Documents/java-concurrency-study/README.md"
+    ],
+    "entities": [
+      {"id": "ws-java", "type": "Workspace", "name": "Java Study Workspace", "fields": {"name": "Java Study Workspace"}},
+      {"id": "proj-java", "type": "Project", "name": "Java Concurrency Study", "fields": {"name": "Java Concurrency Study"}},
+      {"id": "study-java", "type": "StudyContext", "name": "Concurrency Scenarios", "fields": {"name": "Concurrency Scenarios"}},
+      {"id": "concept-concurrency", "type": "Concept", "name": "Concurrency", "fields": {"name": "Concurrency"}},
+      {"id": "concept-lock", "type": "Concept", "name": "Lock", "fields": {"name": "Lock"}},
+      {"id": "concept-hashmap-db", "type": "Concept", "name": "HashMap Database", "fields": {"name": "HashMap Database"}},
+      {"id": "concept-atomic", "type": "Concept", "name": "Atomic Operations", "fields": {"name": "Atomic Operations"}},
+      {"id": "art-java-readme", "type": "KnowledgeArtifact", "name": "java-concurrency-study/README.md", "fields": {"name": "java-concurrency-study/README.md", "source": "file:///Users/anseonghun/Documents/java-concurrency-study/README.md", "format": "markdown"}},
+      {"id": "fmt-md-java", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}}
+    ],
+    "relations": [
+      {"type": "belongs_to", "source": "proj-java", "target": "ws-java"},
+      {"type": "belongs_to", "source": "study-java", "target": "ws-java"},
+      {"type": "depends_on", "source": "proj-java", "target": "concept-concurrency"},
+      {"type": "depends_on", "source": "proj-java", "target": "concept-lock"},
+      {"type": "depends_on", "source": "proj-java", "target": "concept-hashmap-db"},
+      {"type": "explains", "source": "art-java-readme", "target": "concept-concurrency"},
+      {"type": "explains", "source": "art-java-readme", "target": "concept-lock"},
+      {"type": "explains", "source": "art-java-readme", "target": "concept-hashmap-db"},
+      {"type": "supports", "source": "art-java-readme", "target": "concept-atomic"}
+    ]
+  },
+  "rust-fast-track": {
+    "title": "Rust Fast Track",
+    "query": "rust",
+    "sources": [
+      "/Users/anseonghun/Documents/rust-fast-track-assignments/README.md"
+    ],
+    "entities": [
+      {"id": "ws-rust", "type": "Workspace", "name": "Rust Study Workspace", "fields": {"name": "Rust Study Workspace"}},
+      {"id": "proj-rust", "type": "Project", "name": "Rust Fast Track Assignments", "fields": {"name": "Rust Fast Track Assignments"}},
+      {"id": "study-rust", "type": "StudyContext", "name": "Rust 2-Week Sprint", "fields": {"name": "Rust 2-Week Sprint"}},
+      {"id": "concept-ownership", "type": "Concept", "name": "Ownership", "fields": {"name": "Ownership"}},
+      {"id": "concept-borrowing", "type": "Concept", "name": "Borrowing", "fields": {"name": "Borrowing"}},
+      {"id": "concept-result", "type": "Concept", "name": "Result", "fields": {"name": "Result"}},
+      {"id": "concept-async", "type": "Concept", "name": "Async", "fields": {"name": "Async"}},
+      {"id": "art-rust-readme", "type": "KnowledgeArtifact", "name": "rust-fast-track-assignments/README.md", "fields": {"name": "rust-fast-track-assignments/README.md", "source": "file:///Users/anseonghun/Documents/rust-fast-track-assignments/README.md", "format": "markdown"}},
+      {"id": "fmt-md-rust", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}}
+    ],
+    "relations": [
+      {"type": "belongs_to", "source": "proj-rust", "target": "ws-rust"},
+      {"type": "belongs_to", "source": "study-rust", "target": "ws-rust"},
+      {"type": "depends_on", "source": "proj-rust", "target": "concept-ownership"},
+      {"type": "depends_on", "source": "proj-rust", "target": "concept-borrowing"},
+      {"type": "depends_on", "source": "proj-rust", "target": "concept-result"},
+      {"type": "depends_on", "source": "proj-rust", "target": "concept-async"},
+      {"type": "explains", "source": "art-rust-readme", "target": "concept-ownership"},
+      {"type": "explains", "source": "art-rust-readme", "target": "concept-result"},
+      {"type": "supports", "source": "art-rust-readme", "target": "concept-async"}
+    ]
+  },
+  "dev-environment": {
+    "title": "Dev Environment Setup",
+    "query": "tmux",
+    "sources": [
+      "/Users/anseonghun/Documents/dev-environment-setup.md"
+    ],
+    "entities": [
+      {"id": "ws-dev", "type": "Workspace", "name": "Dev Setup Workspace", "fields": {"name": "Dev Setup Workspace"}},
+      {"id": "proj-dev", "type": "Project", "name": "Development Environment Setup", "fields": {"name": "Development Environment Setup"}},
+      {"id": "study-shell", "type": "StudyContext", "name": "Shell and Terminal Setup", "fields": {"name": "Shell and Terminal Setup"}},
+      {"id": "concept-brew", "type": "Concept", "name": "Homebrew", "fields": {"name": "Homebrew"}},
+      {"id": "concept-tmux", "type": "Concept", "name": "Tmux", "fields": {"name": "Tmux"}},
+      {"id": "concept-zsh", "type": "Concept", "name": "Zsh", "fields": {"name": "Zsh"}},
+      {"id": "concept-zoxide", "type": "Concept", "name": "Zoxide", "fields": {"name": "Zoxide"}},
+      {"id": "art-dev-doc", "type": "KnowledgeArtifact", "name": "dev-environment-setup.md", "fields": {"name": "dev-environment-setup.md", "source": "file:///Users/anseonghun/Documents/dev-environment-setup.md", "format": "markdown"}},
+      {"id": "fmt-md-dev", "type": "ArtifactFormat", "name": "markdown", "fields": {"name": "markdown"}}
+    ],
+    "relations": [
+      {"type": "belongs_to", "source": "proj-dev", "target": "ws-dev"},
+      {"type": "belongs_to", "source": "study-shell", "target": "ws-dev"},
+      {"type": "depends_on", "source": "proj-dev", "target": "concept-brew"},
+      {"type": "depends_on", "source": "proj-dev", "target": "concept-tmux"},
+      {"type": "depends_on", "source": "proj-dev", "target": "concept-zsh"},
+      {"type": "depends_on", "source": "proj-dev", "target": "concept-zoxide"},
+      {"type": "explains", "source": "art-dev-doc", "target": "concept-brew"},
+      {"type": "explains", "source": "art-dev-doc", "target": "concept-tmux"},
+      {"type": "explains", "source": "art-dev-doc", "target": "concept-zsh"},
+      {"type": "explains", "source": "art-dev-doc", "target": "concept-zoxide"}
+    ]
+  }
+}
